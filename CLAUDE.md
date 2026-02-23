@@ -33,6 +33,8 @@ react-claude/
 │   └── vite.svg
 └── src/
     ├── main.jsx        # App entry point
+    ├── components/
+    │   └── ui/         # Reusable UI components
     ├── hooks/
     │   └── useTheme.js # Theme toggle hook (dark/light, localStorage-persisted)
     ├── pages/
