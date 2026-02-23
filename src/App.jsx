@@ -11,7 +11,11 @@ function App() {
   const [page, setPage] = useState("home");
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
   }, [theme]);
 
   useEffect(() => {
@@ -24,56 +28,61 @@ function App() {
   }, []);
 
   return (
-    <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
-          <h1 style={{ margin: 0 }}>React Playground</h1>
-          <nav style={{ display: "flex", gap: "1rem" }}>
-            <Button onClick={() => setPage("home")}>Home</Button>
-            <Button onClick={() => setPage("about")}>About</Button>
-          </nav>
+    <div className="min-h-screen bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
+      <div className="max-w-4xl mx-auto px-8 py-8">
+        <div className="flex justify-between items-center">
+          <div className="flex items-center gap-6">
+            <h1 className="text-3xl font-bold m-0">React Playground</h1>
+            <nav className="flex gap-3">
+              <Button onClick={() => setPage("home")}>Home</Button>
+              <Button onClick={() => setPage("about")}>About</Button>
+            </nav>
+          </div>
+          <Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+            {theme === "dark" ? "Light" : "Dark"} mode
+          </Button>
         </div>
-        <Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-          {theme === "dark" ? "Light" : "Dark"} mode
-        </Button>
+
+        <hr className="my-6 border-zinc-200 dark:border-zinc-700" />
+
+        {page === "about" ? (
+          <About />
+        ) : (
+          <>
+            <h2 className="text-2xl font-semibold mb-3">Counter</h2>
+            <p className="mb-3">Count: {count}</p>
+            <div className="flex gap-2">
+              <Button onClick={() => setCount(count + 1)}>Increase</Button>
+              <Button onClick={() => setCount(count - 1)}>Decrease</Button>
+            </div>
+
+            <hr className="my-6 border-zinc-200 dark:border-zinc-700" />
+
+            <h2 className="text-2xl font-semibold mb-3">Input</h2>
+            <input
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Type something..."
+              className="border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 rounded px-3 py-2 w-64 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            />
+            <p className="mt-2">You typed: {text}</p>
+
+            <hr className="my-6 border-zinc-200 dark:border-zinc-700" />
+
+            <h2 className="text-2xl font-semibold mb-3">Blog Posts</h2>
+            {loading ? (
+              <p>Loading...</p>
+            ) : (
+              posts.map((post) => (
+                <div key={post.id} className="mb-6">
+                  <h3 className="text-lg font-semibold capitalize">{post.title}</h3>
+                  <p className="text-zinc-500 dark:text-zinc-400">{post.body}</p>
+                </div>
+              ))
+            )}
+          </>
+        )}
       </div>
-
-      <hr />
-
-      {page === "about" ? (
-        <About />
-      ) : (
-        <>
-          <h2>Counter</h2>
-          <p>Count: {count}</p>
-          <Button onClick={() => setCount(count + 1)}>Increase</Button>
-          <Button onClick={() => setCount(count - 1)}>Decrease</Button>
-
-          <hr />
-
-          <h2>Input</h2>
-          <input
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Type something..."
-          />
-          <p>You typed: {text}</p>
-
-          <hr />
-
-          <h2>Blog Posts</h2>
-          {loading ? (
-            <p>Loading...</p>
-          ) : (
-            posts.map((post) => (
-              <div key={post.id} style={{ marginBottom: "1.5rem" }}>
-                <h3>{post.title}</h3>
-                <p>{post.body}</p>
-              </div>
-            ))
-          )}
-        </>
-      )}
     </div>
   );
 }
