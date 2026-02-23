@@ -34,7 +34,8 @@ react-claude/
 └── src/
     ├── main.jsx        # App entry point
     ├── components/
-    │   └── ui/         # Reusable UI components
+    │   └── ui/
+    │       └── Button.jsx  # Button component (variant, onClick, disabled props)
     ├── hooks/
     │   └── useTheme.js # Theme toggle hook (dark/light, localStorage-persisted)
     ├── pages/
