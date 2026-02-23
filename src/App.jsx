@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import About from "./pages/About";
+import { Button } from "./components/ui/Button";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -28,13 +29,13 @@ function App() {
         <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
           <h1 style={{ margin: 0 }}>React Playground</h1>
           <nav style={{ display: "flex", gap: "1rem" }}>
-            <button onClick={() => setPage("home")}>Home</button>
-            <button onClick={() => setPage("about")}>About</button>
+            <Button onClick={() => setPage("home")}>Home</Button>
+            <Button onClick={() => setPage("about")}>About</Button>
           </nav>
         </div>
-        <button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+        <Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
           {theme === "dark" ? "Light" : "Dark"} mode
-        </button>
+        </Button>
       </div>
 
       <hr />
@@ -45,8 +46,8 @@ function App() {
         <>
           <h2>Counter</h2>
           <p>Count: {count}</p>
-          <button onClick={() => setCount(count + 1)}>Increase</button>
-          <button onClick={() => setCount(count - 1)}>Decrease</button>
+          <Button onClick={() => setCount(count + 1)}>Increase</Button>
+          <Button onClick={() => setCount(count - 1)}>Decrease</Button>
 
           <hr />
 
