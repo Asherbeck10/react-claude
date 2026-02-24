@@ -1,6 +1,13 @@
 import { useState, useEffect } from "react";
 import About from "./pages/About";
 import { Button } from "./components/ui/Button";
+import { Avatar } from "./components/ui/Avatar";
+
+const AUTHORS = [
+  "Alice Morgan", "Ben Carter", "Clara Davis", "Diego Reyes",
+  "Eva Nakamura", "Frank Liu", "Grace Okonkwo", "Henry Park",
+  "Isla Torres", "James Webb",
+];
 
 function App() {
   const [count, setCount] = useState(0);
@@ -38,9 +45,12 @@ function App() {
               <Button onClick={() => setPage("about")}>About</Button>
             </nav>
           </div>
-          <Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-            {theme === "dark" ? "Light" : "Dark"} mode
-          </Button>
+          <div className="flex items-center gap-3">
+            <Avatar name="Asher Beck" />
+            <Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+              {theme === "dark" ? "Light" : "Dark"} mode
+            </Button>
+          </div>
         </div>
 
         <hr className="my-6 border-zinc-200 dark:border-zinc-700" />
@@ -75,6 +85,12 @@ function App() {
             ) : (
               posts.map((post) => (
                 <div key={post.id} className="mb-6">
+                  <div className="flex items-center gap-2 mb-1">
+                    <Avatar name={AUTHORS[(post.id - 1) % AUTHORS.length]} size="sm" />
+                    <span className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                      {AUTHORS[(post.id - 1) % AUTHORS.length]}
+                    </span>
+                  </div>
                   <h3 className="text-lg font-semibold capitalize">{post.title}</h3>
                   <p className="text-zinc-500 dark:text-zinc-400">{post.body}</p>
                 </div>
